@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Node backend
+backend/node_modules/
+backend/data/*.db
+backend/data/*.db-*
+backend/.env
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/key.properties
+mobile/android/app/*.jks
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/.packages
+coverage/
+
+# Docs build scratch
+docs/build/
