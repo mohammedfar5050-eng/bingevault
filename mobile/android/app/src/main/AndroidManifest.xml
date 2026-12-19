@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- REST API, TVmaze and poster images -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- connectivity_plus: detect when the device goes offline / comes back online -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <application
-        android:label="bingevault"
+        android:label="BingeVault"
+        android:usesCleartextTraffic="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
