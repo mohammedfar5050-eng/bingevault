@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/sync_status_banner.dart';
 import 'dashboard_screen.dart';
 import 'discover_screen.dart';
 import 'planner_screen.dart';
-import 'sync_center_screen.dart';
 import 'vault_screen.dart';
 import 'watch_log_screen.dart';
 
@@ -36,19 +34,12 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(children: [
-        SyncStatusBanner(
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SyncCenterScreen())),
-        ),
-        Expanded(
-          child: IndexedStack(index: _index, children: const [
-            DashboardScreen(),
-            VaultScreen(),
-            DiscoverScreen(),
-            PlannerScreen(),
-            WatchLogScreen(),
-          ]),
-        ),
+      body: IndexedStack(index: _index, children: const [
+        DashboardScreen(),
+        VaultScreen(),
+        DiscoverScreen(),
+        PlannerScreen(),
+        WatchLogScreen(),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,

@@ -7,9 +7,13 @@ import 'viewmodels/settings_view_model.dart';
 import 'views/screens/auth/login_screen.dart';
 import 'views/screens/home_shell.dart';
 import 'views/screens/splash_screen.dart';
+import 'views/screens/sync_center_screen.dart';
+import 'views/widgets/sync_status_banner.dart';
 
 class BingeVaultApp extends StatelessWidget {
   const BingeVaultApp({super.key});
+
+  static final navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +24,12 @@ class BingeVaultApp extends StatelessWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: settings.themeMode,
+      navigatorKey: navigatorKey,
+      // The connectivity / sync banner sits above every screen.
+      builder: (context, child) => SyncBannerHost(
+        onTap: () => navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => const SyncCenterScreen())),
+        child: child!,
+      ),
       home: const AuthGate(),
     );
   }

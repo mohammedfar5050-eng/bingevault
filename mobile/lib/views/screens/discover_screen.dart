@@ -6,6 +6,7 @@ import '../../data/models/tv_show.dart';
 import '../../viewmodels/discover_view_model.dart';
 import '../widgets/common.dart';
 import '../widgets/poster_image.dart';
+import 'shared_app_bar.dart';
 import 'title_detail_screen.dart';
 import 'title_form_screen.dart';
 
@@ -36,7 +37,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final vm = context.watch<DiscoverViewModel>();
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Discover')),
+      appBar: const TabAppBar(title: 'Discover'),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
@@ -122,7 +123,7 @@ class _ShowTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.read<DiscoverViewModel>();
+    final vm = context.watch<DiscoverViewModel>();
     final existing = vm.inVault(show);
     final scheme = Theme.of(context).colorScheme;
     return Card(

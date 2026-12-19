@@ -23,10 +23,10 @@ if (!user) {
 
 const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 const titles = [
-  { name: 'Severance', kind: 'series', status: 'watching', total_episodes: 19, watched_episodes: 12, episode_runtime: 50, platform: 'Apple TV+', genres: 'Drama, Mystery, Science-Fiction', tvmaze_id: 44933, rating: 5 },
-  { name: 'The Bear', kind: 'series', status: 'watching', total_episodes: 38, watched_episodes: 9, episode_runtime: 32, platform: 'Disney+', genres: 'Drama, Comedy, Food', tvmaze_id: 56146, rating: 4 },
-  { name: 'Arcane', kind: 'series', status: 'completed', total_episodes: 18, watched_episodes: 18, episode_runtime: 40, platform: 'Netflix', genres: 'Action, Anime, Fantasy', tvmaze_id: 41203, rating: 5 },
-  { name: 'Shōgun', kind: 'series', status: 'planned', total_episodes: 10, watched_episodes: 0, episode_runtime: 58, platform: 'Disney+', genres: 'Drama, History, War', tvmaze_id: 39815 },
+  { name: 'Severance', kind: 'series', status: 'watching', total_episodes: 19, watched_episodes: 12, episode_runtime: 50, platform: 'Apple TV+', genres: 'Drama, Mystery, Science-Fiction', tvmaze_id: 44933, rating: 5, poster_url: 'https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg' },
+  { name: 'The Bear', kind: 'series', status: 'watching', total_episodes: 38, watched_episodes: 9, episode_runtime: 35, platform: 'Disney+', genres: 'Drama, Comedy, Food', tvmaze_id: 54198, rating: 4, poster_url: 'https://static.tvmaze.com/uploads/images/medium_portrait/629/1574642.jpg' },
+  { name: 'Arcane', kind: 'series', status: 'completed', total_episodes: 18, watched_episodes: 18, episode_runtime: 41, platform: 'Netflix', genres: 'Action, Anime, Fantasy', tvmaze_id: 55138, rating: 5, poster_url: 'https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg' },
+  { name: 'Shōgun', kind: 'series', status: 'planned', total_episodes: 10, watched_episodes: 0, episode_runtime: 59, platform: 'Disney+', genres: 'Drama, History, War', tvmaze_id: 37336, poster_url: 'https://static.tvmaze.com/uploads/images/medium_portrait/506/1265637.jpg' },
   { name: 'Dune: Part Two', kind: 'movie', status: 'planned', total_episodes: 1, watched_episodes: 0, episode_runtime: 166, platform: 'Max', genres: 'Science-Fiction, Adventure' },
 ];
 if (repos.titles.list(user.id).length === 0) {

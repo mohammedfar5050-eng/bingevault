@@ -44,6 +44,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
+        errorMaxLines: 3,
         fillColor: brightness == Brightness.light ? Colors.white : const Color(0xFF1D1937),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
         enabledBorder: OutlineInputBorder(

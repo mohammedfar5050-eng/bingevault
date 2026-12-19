@@ -13,7 +13,9 @@ enum DiscoverState { idle, loading, loaded, error }
 
 /// Search state for the Discover screen (TVmaze).
 class DiscoverViewModel extends ChangeNotifier {
-  DiscoverViewModel(this._repo, this._vault, this._connectivity);
+  DiscoverViewModel(this._repo, this._vault, this._connectivity) {
+    _vault.addListener(notifyListeners); // refresh "already in vault" ticks
+  }
 
   final DiscoverRepository _repo;
   final VaultRepository _vault;
@@ -79,6 +81,7 @@ class DiscoverViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    _vault.removeListener(notifyListeners);
     _debounce?.cancel();
     super.dispose();
   }

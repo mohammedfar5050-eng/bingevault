@@ -132,11 +132,15 @@ class TitleDetailScreen extends StatelessWidget {
           ),
         ),
         const SectionHeader('Status'),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        SizedBox(
+          width: double.infinity,
           child: SegmentedButton<WatchStatus>(
             showSelectedIcon: false,
-            segments: [for (final s in WatchStatus.values) ButtonSegment(value: s, label: Text(s.label), icon: Icon(s.icon, size: 18))],
+            style: const ButtonStyle(visualDensity: VisualDensity.compact),
+            segments: [
+              for (final s in WatchStatus.values)
+                ButtonSegment(value: s, label: FittedBox(child: Text(s.label)), tooltip: s.label),
+            ],
             selected: {t.status},
             onSelectionChanged: (s) => vm.setStatus(t, s.first),
           ),

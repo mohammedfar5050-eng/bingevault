@@ -149,7 +149,7 @@ class SyncService extends ChangeNotifier {
       switch (e.type) {
         case ApiErrorType.conflict when state == SyncState.pendingUpdate:
           report.conflicts++;
-          await _resolveConflict(entity, record, e);
+          await _resolveConflict(entity, record, e, report);
         case ApiErrorType.notFound when state == SyncState.pendingDelete:
           await store.remove(entity, id); // already gone on the server
         case ApiErrorType.notFound when state == SyncState.pendingUpdate:
@@ -177,7 +177,7 @@ class SyncService extends ChangeNotifier {
     }
   }
 
-  Future<void> _resolveConflict(String entity, Map<String, dynamic> local, ApiException e) async {
+  Future<void> _resolveConflict(String entity, Map<String, dynamic> local, ApiException e, SyncReport report) async {
     final rawServer = e.details?['server'];
     if (rawServer is! Map) return;
     final server = Map<String, dynamic>.from(rawServer);
@@ -189,6 +189,7 @@ class SyncService extends ChangeNotifier {
       final saved = await api.update(entity, local['id'] as String, _apiBody(local),
           baseVersion: server['version'] as int, force: true);
       await store.put(entity, _localFromServer(saved));
+      report.pushed++;
       await _logConflict(entity, local, ConflictResolution.localWins);
     } else {
       await store.put(entity, _localFromServer(server));

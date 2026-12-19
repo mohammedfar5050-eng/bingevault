@@ -177,7 +177,7 @@ class _TitleFormScreenState extends State<TitleFormScreen> {
             const SizedBox(height: 14),
             DropdownButtonFormField<WatchStatus>(
               initialValue: _status,
-              decoration: const InputDecoration(labelText: 'Status', prefixIcon: Icon(Icons.flag_rounded)),
+              decoration: const InputDecoration(labelText: 'Status'),
               items: [
                 for (final s in WatchStatus.values)
                   DropdownMenuItem(
