@@ -8,6 +8,7 @@ function createRepositories(db) {
       table: 'titles',
       columns: ['tvmaze_id', 'name', 'kind', 'status', 'total_episodes', 'watched_episodes',
         'episode_runtime', 'rating', 'platform', 'genres', 'poster_url', 'notes'],
+      defaults: { watched_episodes: 0 },
       crossCheck: (t) => {
         const watched = t.watched_episodes ?? 0;
         if (t.kind === 'movie' && t.total_episodes !== 1) return { total_episodes: 'a movie has exactly 1 part' };
@@ -21,6 +22,7 @@ function createRepositories(db) {
     sessions: new ResourceRepository(db, {
       table: 'sessions',
       columns: ['title_id', 'watched_on', 'episodes', 'minutes', 'mood', 'note'],
+      defaults: { episodes: 0 },
       crossCheck: (s) => {
         // Allow one day of slack: the phone's local date can be ahead of UTC.
         const latest = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
@@ -31,6 +33,7 @@ function createRepositories(db) {
       table: 'plans',
       columns: ['title_id', 'start_date', 'minutes_per_day', 'days_mask', 'active'],
       booleans: ['active'],
+      defaults: { active: true },
     }),
   };
 }

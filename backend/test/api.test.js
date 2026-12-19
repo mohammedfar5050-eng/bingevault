@@ -109,6 +109,18 @@ describe('BingeVault API', () => {
       assert.ok(tooMany.body.error.details.watched_episodes);
     });
 
+    test('omitted optional fields fall back to defaults (regression: was HTTP 500)', async () => {
+      const id = crypto.randomUUID();
+      const res = await request(app).post('/api/titles').set(auth())
+        .send({ id, name: 'Dark', kind: 'series', status: 'planned', total_episodes: 26, episode_runtime: 55 });
+      assert.equal(res.status, 201);
+      assert.equal(res.body.watched_episodes, 0);
+      const plan = await request(app).post('/api/plans').set(auth())
+        .send({ id: crypto.randomUUID(), title_id: id, start_date: '2026-12-20', minutes_per_day: 60, days_mask: 1 });
+      assert.equal(plan.status, 201);
+      assert.equal(plan.body.active, true);
+    });
+
     test('repeating a create with the same id is idempotent', async () => {
       const t = newTitle();
       const first = await request(app).post('/api/titles').set(auth()).send(t);

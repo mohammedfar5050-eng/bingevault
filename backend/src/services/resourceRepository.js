@@ -10,7 +10,7 @@ const { notFound, conflict, badRequest } = require('../errors');
 class ResourceRepository {
   /**
    * @param {import('node:sqlite').DatabaseSync} db
-   * @param {{ table: string, columns: string[], booleans?: string[], crossCheck?: Function }} def
+   * @param {{ table: string, columns: string[], booleans?: string[], defaults?: object, crossCheck?: Function }} def
    */
   constructor(db, def) {
     this.db = db;
@@ -18,6 +18,8 @@ class ResourceRepository {
     this.columns = def.columns; // writable business columns (excluding id/user_id/sync columns)
     this.booleans = new Set(def.booleans || []);
     this.crossCheck = def.crossCheck || (() => null);
+    // Values for optional NOT NULL columns when a client omits them.
+    this.defaults = def.defaults || {};
   }
 
   now() {
@@ -73,7 +75,8 @@ class ResourceRepository {
    * already exists for the same user is treated as an idempotent retry
    * (common when a request succeeded but the response was lost offline).
    */
-  create(userId, data) {
+  create(userId, input) {
+    const data = { ...this.defaults, ...input };
     const existing = this.findRow(userId, data.id);
     if (existing) return { record: this.toJson(existing), created: false };
     if (this.db.prepare(`SELECT 1 FROM ${this.table} WHERE id = ?`).get(data.id)) {
