@@ -1,0 +1,15 @@
+# One-click deployment of the BingeVault API on Render (https://render.com).
+services:
+  - type: web
+    name: bingevault-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run seed && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
