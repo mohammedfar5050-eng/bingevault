@@ -1,0 +1,27 @@
+$ curl -s localhost:4000/api/health
+{"status":"ok","time":"2026-12-19T20:11:57.543Z"}
+
+$ curl -s localhost:4000/api/titles                      # no token
+{"error":{"code":"UNAUTHORIZED","message":"Authentication required"}}  -> HTTP 401
+
+$ curl -s -X POST localhost:4000/api/titles -H "Authorization: Bearer $TOKEN" \
+    -d {"id":"c000…0001","name":"","kind":"series","status":"binging","total_episodes":0,"episode_runtime":45}
+{"error":{"code":"VALIDATION_ERROR","message":"Validation failed","details":{"name":"name must be at least 1 characters","status":"status must be one of: planned, watching, completed, dropped","total_episodes":"total_episodes must be ≥ 1"}}}  -> HTTP 400
+
+$ curl -s -X POST localhost:4000/api/titles ... -d {"id":"c000…0001","name":"Dark","kind":"series","status":"planned","total_episodes":26,"episode_runtime":55}
+{"id":"c0000000-0000-4000-8000-000000000001","tvmaze_id":null,"name":"Dark","kind":"series","status":"planned","total_episodes":26,"watched_episodes":0,"episode_runtime":55,"rating":null,"platform":null,"genres":null,"poster_url":null,"notes":null,"version":1,"created_at":"2026-12-19T20:11:57.656Z","updated_at":"2026-12-19T20:11:57.656Z","deleted":false}  -> HTTP 201
+
+$ curl -s localhost:4000/api/titles/c000…0001
+{'name': 'Dark', 'status': 'planned', 'watched_episodes': 0, 'version': 1} -> HTTP 200
+
+$ curl -s -X PUT localhost:4000/api/titles/c000…0001 -d {"watched_episodes":3,"status":"watching","version":1}
+{'status': 'watching', 'watched_episodes': 3, 'version': 2} -> HTTP 200
+
+$ curl -s -X PUT localhost:4000/api/titles/c000…0001 -d {"watched_episodes":4,"version":1}    # stale version
+{"error":{"code":"CONFLICT","message":"Record was changed on another device","details":{"server":{"id":"c0000000-0000-4000-8000-000000000001","tvmaze_ … }}  -> HTTP 409
+
+$ curl -s -X DELETE localhost:4000/api/titles/c000…0001
+  -> HTTP 204
+
+$ curl -s "localhost:4000/api/sync/changes?since=2026-12-19T00:00:00Z"   # deletion propagates
+titles changed: [('Severance', 'v1'), ('The Bear', 'v1'), ('Arcane', 'v1'), ('Shōgun', 'v1'), ('Dune: Part Two', 'v1'), ('Dark', 'deleted')] | sessions: 6 | plans: 2

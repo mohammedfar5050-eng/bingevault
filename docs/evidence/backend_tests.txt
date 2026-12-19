@@ -1,0 +1,28 @@
+# Subtest: BingeVault API
+    # Subtest: auth
+        # Subtest: rejects duplicate registration
+        # Subtest: rejects a wrong password with a generic message
+        # Subtest: logs in and returns the profile
+        # Subtest: updates the daily goal with PUT /me
+        # Subtest: blocks protected routes without a token
+    # Subtest: titles CRUD
+        # Subtest: creates, reads, updates and deletes a title
+        # Subtest: validates fields and business rules
+        # Subtest: omitted optional fields fall back to defaults (regression: was HTTP 500)
+        # Subtest: repeating a create with the same id is idempotent
+        # Subtest: returns 409 with the server copy when the version is stale
+        # Subtest: rejects malformed JSON and bad ids
+    # Subtest: sessions and plans
+        # Subtest: creates a watch session and a binge plan
+    # Subtest: delta sync
+        # Subtest: returns only changes after `since`, including deletions
+        # Subtest: isolates data between users
+ok 1 - BingeVault API
+# tests 14
+# suites 5
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.785614

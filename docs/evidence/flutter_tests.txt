@@ -1,0 +1,26 @@
+test/widgets_test.dart: RatingBar sets a value on tap and clears it on a second tap
+test/widgets_test.dart: ProgressRing shows the percentage label
+test/widgets_test.dart: WeekdaySelector toggles bits and applies presets
+test/widgets_test.dart: EpisodeStepper disables minus at zero and increments
+test/sync_service_test.dart: offline edits stay pending and are pushed with POST once online
+test/sync_service_test.dart: a stale update is resolved last-writer-wins and logged
+test/sync_service_test.dart: deleting a synced title sends DELETE and removes it locally
+test/sync_service_test.dart: pull brings in records created on another device
+test/binge_calculator_test.dart: weekend-only plan skips weekdays
+test/binge_calculator_test.dart: long film is split over several days
+test/binge_calculator_test.dart: past start dates are projected from today
+test/binge_calculator_test.dart: nothing left to watch gives no finish date
+test/validators_test.dart: Validators email accepts valid and rejects invalid addresses
+test/validators_test.dart: Validators password needs 8+ characters with letters and a number
+test/validators_test.dart: Validators confirm password must match
+test/validators_test.dart: Validators integer range validation
+test/validators_test.dart: Validators watched episodes cannot exceed total
+test/validators_test.dart: Validators server URL must be http(s) with a host
+test/models_and_insights_test.dart: VaultTitle round-trips through the API map
+test/models_and_insights_test.dart: VaultTitle progress rules move status automatically
+test/models_and_insights_test.dart: BingePlan day labels and mask
+test/models_and_insights_test.dart: Mood uses the hyphenated API value
+test/models_and_insights_test.dart: Insights last seven days puts today last
+test/models_and_insights_test.dart: Insights streak counts consecutive days
+test/models_and_insights_test.dart: Insights top mood is the most frequent
+00:03 +25: All tests passed!
