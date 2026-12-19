@@ -7,3 +7,7 @@ b07113f  2026-12-19 19:39  Build app screens and navigation
 651ce24  2026-12-19 19:39  Add unit, sync-engine and widget tests
 1357c95  2026-12-19 20:01  Polish UI after end-to-end walkthrough
 031e89b  2026-12-19 20:07  Configure Android release build and add CI
+1367a27  2026-12-19 20:12  Fix HTTP 500 when optional fields are omitted on create
+f390c94  2026-12-19 20:12  Add documentation assets
+919dd27  2026-12-19 20:26  Expand README with setup, deployment and release instructions
+47f3778  2026-12-19 20:26  Add presentation deck and demo walkthrough video
